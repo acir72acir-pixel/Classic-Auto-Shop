@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic Car Wash | Auto Spa & Detail Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            charcoal: '#0D131A',
+            cream: '#FAF9F5',
+            gold: '#FFD000',
+            'gold-deep': '#D4A017',
+            'gold-light': '#FFE875',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF9F5;
+      color: #0D131A;
+      overflow-x: hidden;
+    }
+
+    /* Metallic Coin Base Styling */
+    .coin-wrapper {
+      position: relative;
+      border-radius: 9999px;
+      padding: 6px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        #2A2A2A 0deg 2deg,
+        #555555 2deg 4deg,
+        #1A1A1A 4deg 6deg
+      );
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.22),
+        0 6px 10px rgba(0, 0, 0, 0.14),
+        inset 0 2px 4px rgba(255, 255, 255, 0.35),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.7);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+    }
+
+    .coin-wrapper:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow:
+        0 20px 35px rgba(0, 0, 0, 0.28),
+        0 0 18px rgba(255, 208, 0, 0.25);
+    }
+
+    /* Active / Inverted Gold Coin State */
+    .coin-wrapper.coin-active {
+      background: repeating-conic-gradient(
+        from 0deg,
+        #B8860B 0deg 2deg,
+        #FFE875 2deg 4deg,
+        #996515 4deg 6deg
+      );
+      box-shadow:
+        0 18px 36px rgba(212, 160, 23, 0.45),
+        0 0 26px rgba(255, 208, 0, 0.55),
+        inset 0 2px 6px rgba(255, 255, 255, 0.7),
+        inset 0 -2px 6px rgba(139, 90, 0, 0.8);
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    /* Inner Coin Face */
+    .coin-face {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #1F2933 0%, #0D131A 65%, #05070A 100%);
+      border: 3px solid #D4A017;
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 2px rgba(255, 208, 0, 0.3);
+      transition: all 0.35s ease;
+      color: #FFD000;
+    }
+
+    .coin-wrapper.coin-active .coin-face {
+      background: radial-gradient(circle at 30% 25%, #FFF2A6 0%, #FFD000 48%, #D4A017 100%);
+      border-color: #0D131A;
+      box-shadow:
+        inset 0 4px 14px rgba(139, 90, 0, 0.45),
+        inset 0 0 0 2px rgba(13, 19, 26, 0.25);
+      color: #0D131A;
+    }
+
+    /* Diagonal Gloss / Shine Line across Coins */
+    .coin-gloss {
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 220%;
+      height: 200%;
+      background: linear-gradient(
+        130deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.08) 44%,
+        rgba(255, 255, 255, 0.32) 48%,
+        rgba(255, 255, 255, 0.08) 52%,
+        transparent 58%
+      );
+      pointer-events: none;
+      transform: rotate(0deg);
+      transition: opacity 0.35s ease;
+    }
+
+    .coin-wrapper.coin-active .coin-gloss {
+      background: linear-gradient(
+        130deg,
+        transparent 36%,
+        rgba(255, 255, 255, 0.22) 43%,
+        rgba(255, 255, 255, 0.62) 48%,
+        rgba(255, 255, 255, 0.2) 53%,
+        transparent 60%
+      );
+    }
+
+    /* Small Coin Badge for Logos & Header */
+    .mini-coin-edge {
+      border-radius: 9999px;
+      padding: 4px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        #B8860B 0deg 3deg,
+        #FFE875 3deg 6deg,
+        #8B6508 6deg 9deg
+      );
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    /* Smooth panel fade */
+    .fade-in-up {
+      animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B485;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4A017;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER & NAVIGATION -->
+  <header id="home" class="sticky top-0 z-40 bg-obsidian text-white border-b border-gold/25 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
+      <!-- Left Nav -->
+      <nav class="flex items-center space-x-3 sm:space-x-6 text-xs sm:text-sm font-semibold tracking-widest uppercase">
+        <a href="#home" class="hover:text-gold transition-colors">Home</a>
+        <a href="#locations" class="hover:text-gold transition-colors hidden sm:inline">Locations</a>
+        <a href="#locations" aria-label="Locations Pin" class="w-9 h-9 rounded-full border border-white/60 hover:border-gold hover:text-gold flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/>
+            <circle cx="12" cy="11" r="2.2"/>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Center Coin Logo -->
+      <a href="#home" class="flex-shrink-0 group" aria-label="Classic Car Wash Home">
+        <div class="mini-coin-edge transition-transform duration-300 group-hover:scale-105">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-obsidian border-2 border-gold flex flex-col items-center justify-center relative overflow-hidden p-1">
+            <div class="coin-gloss"></div>
+            <span class="font-display italic font-bold text-gold text-sm sm:text-base leading-none tracking-tight">Classic</span>
+            <span class="text-[7px] sm:text-[8px] font-bold tracking-[0.2em] text-gold-light uppercase mt-0.5">Car Wash</span>
+            <!-- Vintage Classic Car Silhouette SVG -->
+            <svg class="w-10 h-5 sm:w-12 sm:h-6 text-white mt-0.5" viewBox="0 0 64 28" fill="currentColor">
+              <path d="M10 19h44c2 0 3-1 3-3 0-2-1.5-3.5-3.5-3.5H50l-4-7C44.8 3.5 43 3 40 3H24c-3 0-4.8.8-6 2.8L14.5 12H10c-2 0-3 1.5-3 3.5S8 19 10 19z" opacity="0.2"/>
+              <path d="M53.5 12.5H49l-3.8-6.4C44.3 4.6 42.8 4 41 4H25c-2.5 0-4.2.9-5.2 2.6L16.5 12H10c-1.7 0-3 1.3-3 3v3h3.2a5.5 5.5 0 0010.6 0h22.4a5.5 5.5 0 0010.6 0H57v-2.5c0-1.7-1.5-3-3.5-3zM21 7.2c.6-1 1.7-1.5 3.2-1.5H31v6.3H18.5l2.5-4.8zM33 5.7h8c1.2 0 2.2.4 2.8 1.4l2.9 4.9H33V5.7zM15.5 21a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm33 0a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4z"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Right Nav -->
+      <div class="flex items-center space-x-3 sm:space-x-6 text-xs sm:text-sm font-semibold tracking-widest uppercase">
+        <a href="#services" class="hover:text-gold transition-colors hidden sm:inline">Services</a>
+        <a href="#contacts" class="hover:text-gold transition-colors hidden md:inline">Contacts</a>
+        <button id="open-cart-btn" class="relative flex items-center gap-2 bg-gold text-obsidian hover:bg-gold-light px-3 sm:px-4 py-2 rounded-full font-bold text-xs tracking-wider transition-all shadow-md">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 22a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
+          </svg>
+          <span class="hidden sm:inline">Checkout</span>
+          <span id="cart-count-badge" class="bg-obsidian text-gold text-[10px] font-extrabold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1">
+    <!-- HERO / 4 BIG COIN MENU BUTTONS -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-12">
+      <div class="text-center mb-10 sm:mb-14">
+        <p class="text-xs sm:text-sm font-bold tracking-[0.25em] text-gold-deep uppercase mb-2">Classic Auto Spa Car Wash & Detail Center</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-charcoal tracking-tight">Select Your Service</h1>
+        <p class="text-sm sm:text-base text-gray-600 mt-3 max-w-xl mx-auto">Tap any coin below to explore our packages, pricing tiers, and detailing options. Click any item to add it and jump straight to checkout.</p>
+      </div>
+
+      <!-- 4 Big Coin Buttons Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10 max-w-5xl mx-auto">
+        <!-- Coin 1: CAR CARE PACKAGE -->
+        <button data-category="packages" class="coin-btn flex flex-col items-center group focus:outline-none">
+          <div class="coin-wrapper coin-active w-32 h-32 sm:w-44 sm:h-44 lg:w-48 lg:h-48">
+            <div class="coin-face w-full h-full flex items-center justify-center">
+              <div class="coin-gloss"></div>
+              <!-- Gift inside circular arrow SVG -->
+              <svg class="w-16 h-16 sm:w-24 sm:h-24 relative z-10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M77 65 A34 34 0 1 1 73 27" />
+                <polyline points="62,25 75,27 72,14" fill="currentColor" stroke="none"/>
+                <rect x="33" y="42" width="34" height="24" rx="2" fill="currentColor" stroke="none"/>
+                <rect x="30" y="34" width="40" height="9" rx="2" fill="currentColor" stroke="none"/>
+                <line x1="50" y1="34" x2="50" y2="66" stroke-width="5" class="stroke-current" style="stroke: currentColor; filter: invert(0);"/>
+                <path d="M50 34 C40 22, 34 31, 46 34 M50 34 C60 22, 66 31, 54 34" stroke-width="3.5" fill="none"/>
+              </svg>
+            </div>
+          </div>
+          <span class="mt-4 text-xs sm:text-sm font-extrabold tracking-widest uppercase text-charcoal group-hover:text-gold-deep transition-colors">Car Care Package</span>
+        </button>
+
+        <!-- Coin 2: EXTERIOR -->
+        <button data-category="exterior" class="coin-btn flex flex-col items-center group focus:outline-none">
+          <div class="coin-wrapper w-32 h-32 sm:w-44 sm:h-44 lg:w-48 lg:h-48">
+            <div class="coin-face w-full h-full flex items-center justify-center">
+              <div class="coin-gloss"></div>
+              <!-- Car under wash shower SVG -->
+              <svg class="w-16 h-16 sm:w-24 sm:h-24 relative z-10" viewBox="0 0 100 100" fill="currentColor">
+                <rect x="46" y="10" width="8" height="10" rx="2"/>
+                <path d="M36 22 h28 l6 7 h-40 z"/>
+                <!-- Water Drops -->
+                <circle cx="38" cy="36" r="2.8"/>
+                <circle cx="50" cy="36" r="2.8"/>
+                <circle cx="62" cy="36" r="2.8"/>
+                <circle cx="44" cy="44" r="2.8"/>
+                <circle cx="56" cy="44" r="2.8"/>
+                <circle cx="34" cy="45" r="2.5"/>
+                <circle cx="66" cy="45" r="2.5"/>
+                <!-- Car Silhouette -->
+                <path d="M16 68 h68 c3 0 5-2 5-5 0-3-2-5-5-5 h-6 l-9-11 c-3-3-7-4-12-4 h-14 c-5 0-9 1-12 4 l-9 11 h-6 c-3 0-5 2-5 5 0 3 2 5 5 5 z M28 73 a6 6 0 1 0 0-12 a6 6 0 0 0 0 12 z M72 73 a6 6 0 1 0 0-12 a6 6 0 0 0 0 12 z"/>
+              </svg>
+            </div>
+          </div>
+          <span class="mt-4 text-xs sm:text-sm font-extrabold tracking-widest uppercase text-charcoal group-hover:text-gold-deep transition-colors">Exterior</span>
+        </button>
+
+        <!-- Coin 3: FULL SERVICE -->
+        <button data-category="fullservice" class="coin-btn flex flex-col items-center group focus:outline-none">
+          <div class="coin-wrapper w-32 h-32 sm:w-44 sm:h-44 lg:w-48 lg:h-48">
+            <div class="coin-face w-full h-full flex items-center justify-center">
+              <div class="coin-gloss"></div>
+              <!-- Car with sparkles SVG -->
+              <svg class="w-16 h-16 sm:w-24 sm:h-24 relative z-10" viewBox="0 0 100 100" fill="currentColor">
+                <!-- Sparkles -->
+                <path d="M30 22 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2 z"/>
+                <path d="M52 16 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3 z"/>
+                <path d="M74 26 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2 z"/>
+                <path d="M18 38 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5-4 -4-1.5 4-1.5 z"/>
+                <!-- Car -->
+                <path d="M15 68 h70 c3 0 5-2 5-5 0-3-2-5-5-5 h-7 l-9-12 c-3-3-7-4-12-4 h-14 c-5 0-9 1-12 4 l-9 12 h-7 c-3 0-5 2-5 5 0 3 2 5 5 5 z M28 73 a6 6 0 1 0 0-12 a6 6 0 0 0 0 12 z M72 73 a6 6 0 1 0 0-12 a6 6 0 0 0 0 12 z"/>
+              </svg>
+            </div>
+          </div>
+          <span class="mt-4 text-xs sm:text-sm font-extrabold tracking-widest uppercase text-charcoal group-hover:text-gold-deep transition-colors">Full Service</span>
+        </button>
+
+        <!-- Coin 4: DETAIL PERFORMANCE -->
+        <button data-category="detail" class="coin-btn flex flex-col items-center group focus:outline-none">
+          <div class="coin-wrapper w-32 h-32 sm:w-44 sm:h-44 lg:w-48 lg:h-48">
+            <div class="coin-face w-full h-full flex items-center justify-center">
+              <div class="coin-gloss"></div>
+              <!-- Diamond SVG -->
+              <svg class="w-16 h-16 sm:w-24 sm:h-24 relative z-10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round">
+                <polygon points="28,26 72,26 88,46 50,82 12,46"/>
+                <line x1="12" y1="46" x2="88" y2="46"/>
+                <polyline points="28,26 38,46 50,82 62,46 72,26"/>
+                <polyline points="38,46 50,26 62,46"/>
+              </svg>
+            </div>
+          </div>
+          <span class="mt-4 text-xs sm:text-sm font-extrabold tracking-widest uppercase text-charcoal group-hover:text-gold-deep transition-colors">Detail Performance</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- DYNAMIC SERVICE MENU SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div id="menu-container" class="fade-in-up">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- LOCATIONS & CONTACTS SECTION -->
+    <section id="locations" class="bg-obsidian text-white py-14 border-t border-gold/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10" id="contacts">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="mini-coin-edge">
+              <div class="w-10 h-10 rounded-full bg-obsidian flex items-center justify-center text-gold font-display italic font-bold text-sm">C</div>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gold">Classic Car Wash</h3>
+              <p class="text-xs text-gray-400 tracking-wider uppercase">Auto Spa & Detail Center</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-300 leading-relaxed">Premium hand washes, ceramic-grade waxes, and full interior & exterior restoration tailored for daily drivers, luxury sports cars, and classics.</p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold tracking-widest uppercase text-gold mb-4">Location & Hours</h4>
+          <p class="text-sm text-gray-300 flex items-start gap-2 mb-2">
+            <svg class="w-4 h-4 text-gold mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+            <span>Classic Auto Spa Center<br>El Paso, TX</span>
+          </p>
+          <p class="text-sm text-gray-300 flex items-start gap-2">
+            <svg class="w-4 h-4 text-gold mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span>Mon – Sat: 8:00 AM – 6:30 PM<br>Sunday: 9:00 AM – 5:00 PM</span>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold tracking-widest uppercase text-gold mb-4">Contact Us</h4>
+          <p class="text-sm text-gray-300 mb-2">Phone: (915) 555-0194</p>
+          <p class="text-sm text-gray-300 mb-4">Email: bookings@classiccarwash.example</p>
+          <button onclick="openCheckout()" class="bg-gold text-obsidian hover:bg-gold-light font-bold text-xs uppercase tracking-widest px-5 py-2.5 rounded-full transition-colors">
+            Book a Detail Now
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SLIDE-OVER CHECKOUT DRAWER -->
+  <div id="checkout-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity">
+    <div id="checkout-drawer" class="absolute right-0 top-0 h-full w-full max-w-lg bg-cream text-charcoal shadow-2xl flex flex-col transform transition-transform duration-300">
+      <!-- Drawer Header -->
+      <div class="bg-obsidian text-white px-6 py-5 flex items-center justify-between border-b border-gold/40">
+        <div class="flex items-center gap-3">
+          <div class="mini-coin-edge">
+            <div class="w-8 h-8 rounded-full bg-obsidian flex items-center justify-center text-gold font-bold text-xs">★</div>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold tracking-wide text-gold">Checkout</h2>
+            <p class="text-[11px] text-gray-400 uppercase tracking-widest">Classic Auto Spa Booking</p>
+          </div>
+        </div>
+        <button id="close-cart-btn" class="text-gray-400 hover:text-gold p-2 rounded-full transition-colors" aria-label="Close Checkout">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="checkout-body" class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Vehicle Size Selector -->
+        <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm">
+          <label class="block text-xs font-extrabold uppercase tracking-widest text-charcoal mb-3">1. Select Vehicle Size</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-size="car" class="size-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition-all">
+              Car / Regular
+            </button>
+            <button data-size="small_suv" class="size-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition-all">
+              Small SUV / Mini-Van
+            </button>
+            <button data-size="large_suv" class="size-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition-all">
+              Large SUV / Truck / Van
+            </button>
+          </div>
+        </div>
+
+        <!-- Selected Items -->
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-charcoal mb-3">2. Your Selected Services</h3>
+          <div id="cart-items-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Quick A La Carte Add-ons -->
+        <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-charcoal mb-3">3. Quick A La Carte Add-Ons</h3>
+          <div id="checkout-addons-list" class="grid grid-cols-2 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Customer Info Form -->
+        <form id="booking-form" class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-charcoal">4. Customer Details</h3>
+          <input type="text" id="cust-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gold-deep" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="tel" id="cust-phone" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gold-deep" />
+            <input type="email" id="cust-email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gold-deep" />
+          </div>
+          <select id="cust-time" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-gold-deep">
+            <option>Today – Next Available</option>
+            <option>9:00 AM – Morning Slot</option>
+            <option>11:30 AM – Midday Slot</option>
+            <option>2:00 PM – Afternoon Slot</option>
+            <option>4:30 PM – Late Afternoon Slot</option>
+          </select>
+        </form>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="checkout-footer" class="bg-obsidian text-white px-6 py-5 border-t border-gold/40 space-y-3">
+        <div class="flex justify-between items-center text-sm text-gray-300">
+          <span>Subtotal</span>
+          <span id="checkout-subtotal" class="font-semibold text-white">$0.00</span>
+        </div>
+        <div class="flex justify-between items-center text-lg font-extrabold">
+          <span class="text-gold">Estimated Total</span>
+          <span id="checkout-total" class="text-gold">$0.00</span>
+        </div>
+        <button id="confirm-booking-btn" class="w-full bg-gold hover:bg-gold-light text-obsidian font-extrabold text-sm uppercase tracking-widest py-3.5 rounded-full shadow-lg transition-all">
+          Confirm Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- STATE ----
+    let activeCategory = 'packages';
+    let vehicleSize = 'car'; // 'car' | 'small_suv' | 'large_suv'
+    let cart = [];
+
+    // ---- SVG EMBLEMS FOR TIERS ----
+    const tierLogos = {
+      classic: `
+        <div class="mini-coin-edge flex-shrink-0">
+          <div class="w-16 h-16 rounded-full bg-obsidian border border-gold flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="coin-gloss"></div>
+            <svg class="w-11 h-7 text-gold relative z-10" viewBox="0 0 64 32" fill="currentColor">
+              <path d="M53 16h-4l-4-7c-1.5-2.5-3.5-3.5-7-3.5H26c-3.5 0-5.5 1-7 3.5l-4 7h-4c-2 0-3.5 1.5-3.5 3.5v3h3.5a5.5 5.5 0 0010.5 0h21a5.5 5.5 0 0010.5 0h3.5v-3c0-2-1.5-3.5-3.5-3.5zM22 10.5c.7-1.2 2-1.8 4-1.8h5v7.3H18.5l3.5-5.5zm11-1.8h5c2 0 3.3.6 4 1.8l3.5 5.5H33V8.7zM16.2 25.5a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm31.6 0a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4z"/>
+            </svg>
+            <span class="text-[7px] font-bold tracking-widest text-gold-light uppercase -mt-0.5">Classic</span>
+          </div>
+        </div>
+      `,
+      bmw: `
+        <div class="mini-coin-edge flex-shrink-0" style="background: repeating-conic-gradient(from 0deg, #94a3b8 0deg 3deg, #e2e8f0 3deg 6deg, #475569 6deg 9deg);">
+          <div class="w-16 h-16 rounded-full bg-black border-2 border-slate-300 flex items-center justify-center relative overflow-hidden">
+            <div class="coin-gloss"></div>
+            <svg class="w-12 h-12 relative z-10" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" fill="#0d131a" stroke="#cbd5e1" stroke-width="5"/>
+              <circle cx="50" cy="50" r="30" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M50 50 L50 20 A30 30 0 0 0 20 50 Z" fill="#0066B1"/>
+              <path d="M50 50 L80 50 A30 30 0 0 1 50 80 Z" fill="#0066B1"/>
+              <text x="50" y="16" fill="#e2e8f0" font-size="11" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">S L V</text>
+            </svg>
+          </div>
+        </div>
+      `,
+      porsche: `
+        <div class="mini-coin-edge flex-shrink-0">
+          <div class="w-16 h-16 rounded-full bg-obsidian border border-gold flex items-center justify-center relative overflow-hidden">
+            <div class="coin-gloss"></div>
+            <svg class="w-11 h-12 relative z-10" viewBox="0 0 80 96">
+              <path d="M8 10 Q40 4 72 10 L70 50 Q66 76 40 90 Q14 76 10 50 Z" fill="#D4A017" stroke="#FFE875" stroke-width="3"/>
+              <path d="M13 18 Q40 13 67 18 L66 48 Q62 71 40 83 Q18 71 14 48 Z" fill="#0D131A"/>
+              <path d="M14 20 H40 V48 H15 Z" fill="#D4A017"/>
+              <path d="M40 20 H66 V48 H40 Z" fill="#991B1B"/>
+              <path d="M15 48 H40 V82 Q22 72 15 48 Z" fill="#991B1B"/>
+              <path d="M40 48 H65 Q58 72 40 82 Z" fill="#D4A017"/>
+              <path d="M27 36 H53 V60 Q40 68 27 60 Z" fill="#FFE875" stroke="#0D131A" stroke-width="2"/>
+              <text x="40" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#0D131A" font-family="Playfair Display, serif">G</text>
+            </svg>
+          </div>
+        </div>
+      `
+    };
+
+    // ---- SMALL SUB-CATEGORY ICONS ----
+    const iconSvg = (path) => `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${path}</svg>`;
+    const icons = {
+      drop: iconSvg('<path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>'),
+      sparkle: iconSvg('<path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/>'),
+      wax: iconSvg('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'),
+      wheel: iconSvg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>'),
+      seat: iconSvg('<path d="M7 18v2M17 18v2M5 10a2 2 0 012-2h10a2 2 0 012 2v4a2 2 0 01-2 2H7a2 2 0 01-2-2v-4z"/>'),
+      mat: iconSvg('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/>'),
+      wrench: iconSvg('<path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>'),
+      shield: iconSvg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
+      wind: iconSvg('<path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/>'),
+      car: iconSvg('<path d="M14 16H9m10 0h3v-3.15a1 1 0 00-.84-.99L16 11l-2.7-3.6a1 1 0 00-.8-.4H5.24a2 2 0 00-1.8 1.1l-.8 1.63A6 6 0 002 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>')
+    };
+
+    // ---- MENU DATA ----
+    const aLaCarteItems = [
+      { id: 'alc-wheel', name: 'Wheel Cleaner', price: 7, icon: icons.wheel },
+      { id: 'alc-tire', name: 'Tire Dressing', price: 5, icon: icons.wheel },
+      { id: 'alc-ext', name: 'Exterior Dressing', price: 7, icon: icons.wax },
+      { id: 'alc-rubber', name: 'Rubber Floor Mats', price: 3, icon: icons.mat },
+      { id: 'alc-dash', name: 'Dash & Doors', price: 10, icon: icons.shield },
+      { id: 'alc-os2', name: 'Oversize 2 Seats', price: 3, icon: icons.seat },
+      { id: 'alc-os3', name: 'Oversize 3 Seats', price: 5, icon: icons.seat },
+      { id: 'alc-carpet', name: 'Carpet Floor Mats', price: 5, icon: icons.mat },
+    ];
+
+    const additionalServices = [
+      { id: 'add-engine', name: 'Engine Cleaning', label: '$50 & UP', price: 50, icon: icons.wrench },
+      { id: 'add-headlight', name: 'Headlights Restoration', label: '$40 & UP', price: 40, icon: icons.sparkle },
+      { id: 'add-windshield', name: 'Windshield Repair', label: '$30 & UP', price: 30, icon: icons.shield },
+      { id: 'add-odor', name: 'Odor Eliminator', label: '$50 & UP', price: 50, icon: icons.wind },
+      { id: 'add-trim', name: 'Exterior Trim Restoration', label: '$30 & UP', price: 30, icon: icons.wax },
+      { id: 'add-rv', name: 'RV Detailing', label: 'By Estimate', price: 0, estimate: true, icon: icons.car },
+      { id: 'add-boat', name: 'Boat Detailing', label: 'By Estimate', price: 0, estimate: true, icon: icons.drop },
+      { id: 'add-clay', name: 'Clay Bar', label: 'By Estimate', price: 0, estimate: true, icon: icons.wax },
+      { id: 'add-water', name: 'Hard Water Spots', label: 'By Estimate', price: 0, estimate: true, icon: icons.drop },
+      { id: 'add-tar', name: 'Tar Removal', label: 'By Estimate', price: 0, estimate: true, icon: icons.wrench },
+      { id: 'add-overspray', name: 'Over Spray', label: 'By Estimate', price: 0, estimate: true, icon: icons.shield },
+    ];
+
+    // Helper: calculate price for an item based on vehicleSize
+    function getItemPrice(item) {
+      if (item.estimate) return 0;
+      if (item.prices) return item.prices[vehicleSize] ?? item.prices.car;
+      return item.price ?? 0;
+    }
+
+    // ---- RENDER CATEGORY MENUS ----
+    function renderMenu(category) {
+      const container = document.getElementById('menu-container');
+      container.classList.remove('fade-in-up');
+      void container.offsetWidth; // trigger reflow
+      container.classList.add('fade-in-up');
+
+      if (category === 'packages') {
+        container.innerHTML = `
+          <div class="text-center mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">Car Care Packages</h2>
+            <p class="text-sm text-gray-500 mt-1">Oversized vehicles extra. Select a tier to jump straight to checkout.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Classic Tier -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-gray-200 hover:border-gold transition-all shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-4 mb-5">
+                  ${tierLogos.classic}
+                  <div>
+                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400">Tier 1</span>
+                    <h3 class="text-2xl font-extrabold text-charcoal">CLASSIC</h3>
+                    <p class="text-2xl font-black text-gold-deep">$22.99</p>
+                  </div>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Basic Wash Plus:</p>
+                <ul class="space-y-2.5 text-sm text-gray-700 mb-6">
+                  <li class="flex items-center gap-2"><span class="text-gold-deep">✦</span> Fragrance</li>
+                  <li class="flex items-center gap-2"><span class="text-gold-deep">✦</span> Blue Polish</li>
+                </ul>
+              </div>
+              <button onclick="addItemAndCheckout({id:'pkg-classic', name:'CLASSIC Car Care Package', prices:{car:22.99, small_suv:27.99, large_suv:32.99}})" class="w-full bg-obsidian hover:bg-charcoal text-gold font-extrabold text-xs uppercase tracking-widest py-3.5 rounded-full transition-all shadow">
+                Select &amp; Checkout
+              </button>
+            </div>
+
+            <!-- Silver Tier -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-slate-300 hover:border-slate-500 transition-all shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-4 mb-5">
+                  ${tierLogos.bmw}
+                  <div>
+                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-slate-400">Tier 2</span>
+                    <h3 class="text-2xl font-extrabold text-charcoal">SILVER</h3>
+                    <p class="text-2xl font-black text-slate-600">$32.99</p>
+                  </div>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Classic Auto Spa Plus:</p>
+                <ul class="space-y-2.5 text-sm text-gray-700 mb-6">
+                  <li class="flex items-center gap-2"><span class="text-slate-500">✦</span> Rainbow Triple Foam</li>
+                  <li class="flex items-center gap-2"><span class="text-slate-500">✦</span> Air Blow</li>
+                  <li class="flex items-center gap-2"><span class="text-slate-500">✦</span> Tire Dressing</li>
+                </ul>
+              </div>
+              <button onclick="addItemAndCheckout({id:'pkg-silver', name:'SILVER Car Care Package', prices:{car:32.99, small_suv:37.99, large_suv:42.99}})" class="w-full bg-obsidian hover:bg-charcoal text-gold font-extrabold text-xs uppercase tracking-widest py-3.5 rounded-full transition-all shadow">
+                Select &amp; Checkout
+              </button>
+            </div>
+
+            <!-- Gold Tier -->
+            <div class="bg-obsidian text-white rounded-3xl p-6 border-2 border-gold shadow-xl flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-3 right-4 bg-gold text-obsidian text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">Most Popular</div>
+              <div>
+                <div class="flex items-center gap-4 mb-5">
+                  ${tierLogos.porsche}
+                  <div>
+                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-gold-light">Tier 3</span>
+                    <h3 class="text-2xl font-extrabold text-gold">GOLD</h3>
+                    <p class="text-2xl font-black text-white">$42.99</p>
+                  </div>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gold-light mb-3">Silver Auto Spa Plus:</p>
+                <ul class="space-y-2.5 text-sm text-gray-200 mb-6">
+                  <li class="flex items-center gap-2"><span class="text-gold">✦</span> Exterior Moldings</li>
+                  <li class="flex items-center gap-2"><span class="text-gold">✦</span> Under Flush</li>
+                  <li class="flex items-center gap-2"><span class="text-gold">✦</span> Dash &amp; Doors</li>
+                  <li class="flex items-center gap-2"><span class="text-gold">✦</span> Dust: Dash / Seats / Console</li>
+                </ul>
+              </div>
+              <button onclick="addItemAndCheckout({id:'pkg-gold', name:'GOLD Car Care Package', prices:{car:42.99, small_suv:47.99, large_suv:52.99}})" class="w-full bg-gold hover:bg-gold-light text-obsidian font-extrabold text-xs uppercase tracking-widest py-3.5 rounded-full transition-all shadow-lg">
+                Select &amp; Checkout
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (category === 'exterior') {
+        container.innerHTML = `
+          <div class="text-center mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">Exterior Services</h2>
+            <p class="text-sm text-gray-500 mt-1">Spot-free washes, hand washes, express wax, and full exterior detailing.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Exterior Wash -->
+            <div class="bg-white rounded-3xl p-6 border border-gray-200 hover:border-gold shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 rounded-full bg-obsidian text-gold flex items-center justify-center">${icons.drop}</div>
+                  <h3 class="text-lg font-extrabold text-charcoal">EXTERIOR WASH</h3>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">Quick, high-gloss exterior wash.</p>
+                <p class="text-sm font-bold text-charcoal mb-5">R: $9.99 &nbsp;|&nbsp; L: $14.99</p>
+              </div>
+              <button onclick="addItemAndCheckout({id:'ext-wash', name:'EXTERIOR WASH', prices:{car:9.99, small_suv:14.99, large_suv:14.99}})" class="w-full bg-obsidian text-gold hover:bg-charcoal text-xs font-extrabold uppercase tracking-widest py-3 rounded-full">Select &amp; Checkout</button>
+            </div>
+
+            <!-- VIP Hand Wash -->
+            <div class="bg-white rounded-3xl p-6 border border-gray-200 hover:border-gold shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 rounded-full bg-obsidian text-gold flex items-center justify-center">${icons.sparkle}</div>
+                  <h3 class="text-lg font-extrabold text-charcoal">VIP HAND WASH</h3>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">Gentle hand wash for a showroom finish.</p>
+                <p class="text-sm font-bold text-charcoal mb-5">R: $29.99 &nbsp;|&nbsp; L: $39.99</p>
+              </div>
+              <button onclick="addItemAndCheckout({id:'vip-hand', name:'VIP HAND WASH', prices:{car:29.99, small_suv:39.99, large_suv:39.99}})" class="w-full bg-obsidian text-gold hover:bg-charcoal text-xs font-extrabold uppercase tracking-widest py-3 rounded-full">Select &amp; Checkout</button>
+            </div>
+
+            <!-- Express Wax -->
+            <div class="bg-white rounded-3xl p-6 border border-gray-200 hover:border-gold shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 rounded-full bg-obsidian text-gold flex items-center justify-center">${icons.wax}</div>
+                  <h3 class="text-lg font-extrabold text-charcoal">EXPRESS WAX</h3>
+                </div>
+                <p class="text-xs text-gray-500 mb-3">Small SUVs/Mini-vans +$5 &bull; Large SUVs/Trucks/Vans +$10</p>
+                <p class="text-xl font-black text-gold-deep mb-5">$54.99</p>
+              </div>
+              <button onclick="addItemAndCheckout({id:'exp-wax', name:'EXPRESS WAX', prices:{car:54.99, small_suv:59.99, large_suv:64.99}})" class="w-full bg-obsidian text-gold hover:bg-charcoal text-xs font-extrabold uppercase tracking-widest py-3 rounded-full">Select &amp; Checkout</button>
+            </div>
+          </div>
+
+          <!-- Exterior Detail Featured Card -->
+          <div class="max-w-6xl mx-auto mt-6 bg-obsidian text-white rounded-3xl p-6 sm:p-8 border-2 border-gold shadow-xl">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 rounded-full bg-gold text-obsidian flex items-center justify-center">${icons.car}</div>
+                  <h3 class="text-2xl font-extrabold text-gold">EXTERIOR Detail</h3>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-gray-200 mt-4">
+                  <li>✦ Deluxe Wash</li>
+                  <li>✦ Clay Wax Polish</li>
+                  <li>✦ Exterior plastics &amp; moldings cleaned &amp; dressed</li>
+                  <li>✦ Rims &amp; Tires cleaned &amp; dressed</li>
+                  <li>✦ Apply hand wax</li>
+                  <li>✦ Door jambs cleaned</li>
+                  <li>✦ Chrome cleaned</li>
+                  <li>✦ Windows cleaned inside &amp; outside</li>
+                </ul>
+              </div>
+              <div class="bg-charcoal/90 border border-gold/40 rounded-2xl p-5 min-w-[260px] text-center space-y-3">
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div><span class="block text-gray-400">Cars</span><strong class="text-lg text-gold">$145</strong></div>
+                  <div><span class="block text-gray-400">Sm SUV</span><strong class="text-lg text-gold">$175</strong></div>
+                  <div><span class="block text-gray-400">Lg SUV</span><strong class="text-lg text-gold">$199</strong></div>
+                </div>
+                <button onclick="addItemAndCheckout({id:'ext-detail', name:'EXTERIOR Detail', prices:{car:145, small_suv:175, large_suv:199}})" class="w-full bg-gold hover:bg-gold-light text-obsidian font-extrabold text-xs uppercase tracking-widest py-3 rounded-full">
+                  Select &amp; Checkout
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (category === 'fullservice') {
+        container.innerHTML = `
+          <div class="text-center mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">Full Service &amp; A La Carte</h2>
+            <p class="text-sm text-gray-500 mt-1">Interior &amp; exterior care plus customizable express add-ons.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-8">
+            <!-- Basic Wash -->
+            <div class="bg-obsidian text-white rounded-3xl p-6 border-2 border-gold shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 rounded-full bg-gold text-obsidian flex items-center justify-center">${icons.sparkle}</div>
+                  <h3 class="text-xl font-extrabold text-gold">BASIC WASH</h3>
+                </div>
+                <p class="text-sm font-bold text-white mb-3">R: $17.99 &nbsp;|&nbsp; L: $19.99</p>
+                <ul class="space-y-1.5 text-sm text-gray-200 mb-6">
+                  <li>✦ Vacuum</li>
+                  <li>✦ Windows In &amp; Out</li>
+                  <li>✦ Spot Free Rinse</li>
+                  <li>✦ Door Jambs</li>
+                  <li>✦ Towel Dry</li>
+                </ul>
+              </div>
+              <button onclick="addItemAndCheckout({id:'basic-wash', name:'BASIC WASH (Full Service)', prices:{car:17.99, small_suv:19.99, large_suv:19.99}})" class="w-full bg-gold hover:bg-gold-light text-obsidian font-extrabold text-xs uppercase tracking-widest py-3 rounded-full">Select &amp; Checkout</button>
+            </div>
+
+            <!-- Express Seat -->
+            <div class="bg-white rounded-3xl p-6 border border-gray-200 hover:border-gold shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 rounded-full bg-obsidian text-gold flex items-center justify-center">${icons.seat}</div>
+                  <h3 class="text-xl font-extrabold text-charcoal">EXPRESS SEAT</h3>
+                </div>
+                <p class="text-2xl font-black text-gold-deep mb-2">$44.99</p>
+                <p class="text-xs text-gray-500 mb-6">Small SUVs/Mini-vans +$5<br>Large SUVs/Full-Size Trucks/Vans +$10</p>
+              </div>
+              <button onclick="addItemAndCheckout({id:'exp-seat', name:'EXPRESS SEAT', prices:{car:44.99, small_suv:49.99, large_suv:54.99}})" class="w-full bg-obsidian text-gold hover:bg-charcoal font-extrabold text-xs uppercase tracking-widest py-3 rounded-full">Select &amp; Checkout</button>
+            </div>
+
+            <!-- Express Carpet -->
+            <div class="bg-white rounded-3xl p-6 border border-gray-200 hover:border-gold shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 rounded-full bg-obsidian text-gold flex items-center justify-center">${icons.mat}</div>
+                  <h3 class="text-xl font-extrabold text-charcoal">EXPRESS CARPET</h3>
+                </div>
+                <p class="text-2xl font-black text-gold-deep mb-2">$44.99</p>
+                <p class="text-xs text-gray-500 mb-6">Small SUVs/Mini-vans +$5<br>Large SUVs/Full-Size Trucks/Vans +$10</p>
+              </div>
+              <button onclick="addItemAndCheckout({id:'exp-carpet', name:'EXPRESS CARPET', prices:{car:44.99, small_suv:49.99, large_suv:54.99}})" class="w-full bg-obsidian text-gold hover:bg-charcoal font-extrabold text-xs uppercase tracking-widest py-3 rounded-full">Select &amp; Checkout</button>
+            </div>
+          </div>
+
+          <!-- A La Carte Grid -->
+          <div class="max-w-6xl mx-auto">
+            <h3 class="text-sm font-extrabold uppercase tracking-widest text-charcoal mb-4 text-center">Auto Spa A La Carte</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              ${aLaCarteItems.map(item => `
+                <button onclick="addItemAndCheckout({id:'${item.id}', name:'${item.name}', price:${item.price}})" class="bg-white hover:bg-obsidian hover:text-white border border-gray-200 hover:border-gold rounded-2xl p-4 flex flex-col items-center text-center transition-all group shadow-sm">
+                  <div class="w-10 h-10 rounded-full bg-obsidian text-gold group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center mb-2 transition-colors">${item.icon}</div>
+                  <span class="text-xs font-bold">${item.name}</span>
+                  <span class="text-sm font-extrabold text-gold-deep group-hover:text-gold mt-1">$${item.price}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (category === 'detail') {
+        container.innerHTML = `
+          <div class="text-center mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">Detail Performance</h2>
+            <p class="text-sm text-gray-500 mt-1">Deep interior restoration, complete bumper-to-bumper packages, and specialty services.</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto mb-8">
+            <!-- Interior Detail -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-gray-200 hover:border-gold shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-11 h-11 rounded-full bg-obsidian text-gold flex items-center justify-center">${icons.seat}</div>
+                  <h3 class="text-2xl font-extrabold text-charcoal">INTERIOR Detail</h3>
+                </div>
+                <ul class="space-y-2 text-sm text-gray-700 mb-6">
+                  <li>✦ Deluxe Wash</li>
+                  <li>✦ Carpets shampoo &amp; hot water extraction (all carpets &amp; mats)</li>
+                  <li>✦ Seats shampoo &amp; hot water extraction / leather conditioning</li>
+                  <li>✦ Full interior cleaning (door panels, dash, consoles, cup holders, plastic/vinyl dressed)</li>
+                  <li>✦ Rims &amp; Tires cleaned &amp; dressed</li>
+                </ul>
+              </div>
+              <div class="space-y-3">
+                <div class="grid grid-cols-3 gap-2 text-center bg-cream rounded-xl p-3 border border-gray-200 text-xs">
+                  <div><span class="block text-gray-500">Cars</span><strong class="text-lg text-charcoal">$119</strong></div>
+                  <div><span class="block text-gray-500">Sm SUV</span><strong class="text-lg text-charcoal">$149</strong></div>
+                  <div><span class="block text-gray-500">Lg SUV</span><strong class="text-lg text-charcoal">$179</strong></div>
+                </div>
+                <button onclick="addItemAndCheckout({id:'int-detail', name:'INTERIOR Detail', prices:{car:119, small_suv:149, large_suv:179}})" class="w-full bg-obsidian hover:bg-charcoal text-gold font-extrabold text-xs uppercase tracking-widest py-3.5 rounded-full">Select &amp; Checkout</button>
+              </div>
+            </div>
+
+            <!-- Complete Detail -->
+            <div class="bg-obsidian text-white rounded-3xl p-6 border-2 border-gold shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-11 h-11 rounded-full bg-gold text-obsidian flex items-center justify-center">${icons.sparkle}</div>
+                  <h3 class="text-2xl font-extrabold text-gold">COMPLETE Detail</h3>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-widest text-gold-light mb-3">Includes Interior &amp; Exterior Detail, Plus:</p>
+                <ul class="space-y-2.5 text-sm text-gray-200 mb-6">
+                  <li>✦ Buff</li>
+                  <li>✦ Engine Cleaning</li>
+                  <li>✦ Deluxe Wax</li>
+                </ul>
+              </div>
+              <div class="space-y-3">
+                <div class="grid grid-cols-3 gap-2 text-center bg-charcoal rounded-xl p-3 border border-gold/40 text-xs">
+                  <div><span class="block text-gray-400">Cars</span><strong class="text-lg text-gold">$249</strong></div>
+                  <div><span class="block text-gray-400">Sm SUV</span><strong class="text-lg text-gold">$299</strong></div>
+                  <div><span class="block text-gray-400">Lg SUV</span><strong class="text-lg text-gold">$349</strong></div>
+                </div>
+                <button onclick="addItemAndCheckout({id:'comp-detail', name:'COMPLETE Detail', prices:{car:249, small_suv:299, large_suv:349}})" class="w-full bg-gold hover:bg-gold-light text-obsidian font-extrabold text-xs uppercase tracking-widest py-3.5 rounded-full">Select &amp; Checkout</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Services -->
+          <div class="max-w-6xl mx-auto">
+            <h3 class="text-sm font-extrabold uppercase tracking-widest text-charcoal mb-4 text-center">Additional Specialty Services</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+              ${additionalServices.map(s => `
+                <button onclick="addItemAndCheckout({id:'${s.id}', name:'${s.name}', price:${s.price}, estimate:${Boolean(s.estimate)}})" class="bg-white hover:bg-obsidian hover:text-white border border-gray-200 hover:border-gold rounded-2xl p-3.5 flex items-center gap-3 text-left transition-all group shadow-sm">
+                  <div class="w-9 h-9 rounded-full bg-obsidian text-gold group-hover:bg-gold group-hover:text-obsidian flex-shrink-0 flex items-center justify-center transition-colors">${s.icon}</div>
+                  <div>
+                    <div class="text-xs font-bold leading-tight">${s.name}</div>
+                    <div class="text-[11px] font-extrabold text-gold-deep group-hover:text-gold mt-0.5">${s.label}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ---- CHECKOUT LOGIC ----
+    function addItemAndCheckout(item) {
+      if (!cart.find(i => i.id === item.id)) {
+        cart.push(item);
+      }
+      updateCartUI();
+      openCheckout();
+    }
+
+    function toggleAddon(item) {
+      const idx = cart.findIndex(i => i.id === item.id);
+      if (idx > -1) cart.splice(idx, 1);
+      else cart.push(item);
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-count-badge').textContent = cart.length;
+
+      // Update vehicle size buttons
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        if (btn.dataset.size === vehicleSize) {
+          btn.className = 'size-btn py-2.5 px-2 rounded-xl text-xs font-bold border bg-obsidian text-gold border-gold shadow';
+        } else {
+          btn.className = 'size-btn py-2.5 px-2 rounded-xl text-xs font-bold border bg-white text-gray-600 border-gray-200 hover:border-gold';
+        }
+      });
+
+      // Render cart items
+      const list = document.getElementById('cart-items-list');
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-sm text-gray-500 italic bg-white p-4 rounded-xl border border-dashed border-gray-300 text-center">No services selected yet. Choose a package or add-on below.</p>`;
+      } else {
+        list.innerHTML = cart.map(item => {
+          const price = getItemPrice(item);
+          return `
+            <div class="flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-gray-200 shadow-sm">
+              <div>
+                <p class="text-sm font-bold text-charcoal">${item.name}</p>
+                <p class="text-xs text-gray-500">${item.estimate ? 'By Estimate (priced on-site)' : `$${price.toFixed(2)}`}</p>
+              </div>
+              <button onclick="removeItem('${item.id}')" class="text-red-500 hover:text-red-700 text-xs font-bold px-2 py-1">Remove</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render quick A La Carte toggles in checkout
+      const addons = document.getElementById('checkout-addons-list');
+      addons.innerHTML = aLaCarteItems.map(a => {
+        const added = cart.some(i => i.id === a.id);
+        return `
+          <button type="button" onclick="toggleAddon({id:'${a.id}', name:'${a.name}', price:${a.price}})" class="px-3 py-2 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all ${added ? 'bg-obsidian text-gold border-gold' : 'bg-cream text-charcoal border-gray-200 hover:border-gold'}">
+            <span>${a.name}</span>
+            <span class="font-bold">$${a.price}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Totals
+      const total = cart.reduce((sum, item) => sum + getItemPrice(item), 0);
+      document.getElementById('checkout-subtotal').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function openCheckout() {
+      document.getElementById('checkout-overlay').classList.remove('hidden');
+      updateCartUI();
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-overlay').classList.add('hidden');
+    }
+
+    // ---- EVENT LISTENERS ----
+    document.querySelectorAll('.coin-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.coin-wrapper').forEach(w => w.classList.remove('coin-active'));
+        btn.querySelector('.coin-wrapper').classList.add('coin-active');
+        activeCategory = btn.dataset.category;
+        renderMenu(activeCategory);
+      });
+    });
+
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        vehicleSize = btn.dataset.size;
+        updateCartUI();
+      });
+    });
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCheckout);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCheckout);
+    document.getElementById('checkout-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'checkout-overlay') closeCheckout();
+    });
+
+    document.getElementById('confirm-booking-btn').addEventListener('click', () => {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const email = document.getElementById('cust-email').value.trim();
+      const time = document.getElementById('cust-time').value;
+
+      if (!name || !phone || !email) {
+        document.getElementById('cust-name').reportValidity();
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + getItemPrice(item), 0);
+      const refNum = 'CCW-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('checkout-body').innerHTML = `
+        <div class="bg-obsidian text-white rounded-3xl p-6 border-2 border-gold text-center space-y-4 shadow-xl fade-in-up">
+          <div class="mini-coin-edge mx-auto w-fit">
+            <div class="w-16 h-16 rounded-full bg-gold text-obsidian flex items-center justify-center font-black text-2xl">✓</div>
+          </div>
+          <h3 class="text-2xl font-extrabold text-gold">Booking Confirmed!</h3>
+          <p class="text-xs uppercase tracking-widest text-gray-400">Reference #${refNum}</p>
+          <div class="bg-charcoal rounded-2xl p-4 text-left text-sm space-y-2 border border-gold/30">
+            <p><span class="text-gray-400">Customer:</span> <strong>${name}</strong></p>
+            <p><span class="text-gray-400">Phone:</span> <strong>${phone}</strong></p>
+            <p><span class="text-gray-400">Time Slot:</span> <strong>${time}</strong></p>
+            <p><span class="text-gray-400">Estimated Total:</span> <strong class="text-gold">$${total.toFixed(2)}</strong></p>
+          </div>
+          <p class="text-xs text-gray-300">We look forward to seeing you at Classic Auto Spa Car Wash & Detail Center!</p>
+          <button onclick="location.reload()" class="w-full bg-gold text-obsidian font-extrabold text-xs uppercase tracking-widest py-3 rounded-full">Start New Booking</button>
+        </div>
+      `;
+      document.getElementById('checkout-footer').classList.add('hidden');
+    });
+
+    // Initial Render
+    renderMenu(activeCategory);
+    updateCartUI();
+  </script>
+</body>
+</html>
